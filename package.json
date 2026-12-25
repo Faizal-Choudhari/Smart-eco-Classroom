@@ -1,0 +1,19 @@
+{
+  "name": "smart-eco-friendly-classroom",
+  "version": "1.0.0",
+  "description": "Smart Eco-Friendly Classroom – Automatic Energy Saving System (EVS IoT & 3D Web Project)",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "start": "npx serve . -l 3000"
+  },
+  "keywords": [
+    "evs",
+    "iot",
+    "smart-classroom",
+    "energy-saving",
+    "threejs",
+    "sustainability"
+  ],
+  "license": "MIT"
+}

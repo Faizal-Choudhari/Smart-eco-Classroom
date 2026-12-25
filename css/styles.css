@@ -1,0 +1,210 @@
+/* ============================================================================
+   SMART ECO-FRIENDLY CLASSROOM – AUTOMATIC ENERGY SAVING SYSTEM
+   Theme: Environmental Green & Crisp White
+   ============================================================================ */
+
+:root {
+  --eco-primary: #059669;
+  --eco-primary-dark: #047857;
+  --eco-primary-light: #d1fae5;
+  --eco-bg: #f4faf7;
+  --eco-surface: #ffffff;
+  --eco-border: #d8ece2;
+  --eco-text: #0f291e;
+  --eco-muted: #4b6b5c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--eco-bg);
+  color: var(--eco-text);
+  overflow-x: hidden;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #eaf5ef;
+}
+::-webkit-scrollbar-thumb {
+  background: #a7d7bf;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
+
+/* 3D Viewport Container */
+#classroom-3d-container {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 100%);
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+#classroom-3d-container:active {
+  cursor: grabbing;
+}
+
+@media (min-width: 1280px) {
+  #classroom-3d-container {
+    height: 520px;
+  }
+}
+
+/* Card polish */
+.eco-card {
+  background: var(--eco-surface);
+  border: 1px solid var(--eco-border);
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(5, 150, 105, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.eco-card:hover {
+  box-shadow: 0 6px 20px rgba(5, 150, 105, 0.08);
+  border-color: #a7f3d0;
+}
+
+/* Pulse animation for PIR Motion Sensor */
+@keyframes pirPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.pir-active-dot {
+  animation: pirPulse 1.4s infinite;
+}
+
+/* Spinning icon when fans are ON */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.fan-icon-spinning {
+  animation: spinSlow 1.1s linear infinite;
+}
+
+/* Glowing bulb badge when lights are ON */
+.light-glow-active {
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.55);
+}
+
+/* Range slider styling */
+input[type="range"].eco-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #d1fae5;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].eco-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #059669;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].eco-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #047857;
+}
+
+input[type="range"].eco-slider.temp-slider {
+  background: linear-gradient(90deg, #93c5fd 0%, #fde68a 50%, #fca5a5 100%);
+}
+
+input[type="range"].eco-slider.sun-slider {
+  background: linear-gradient(90deg, #334155 0%, #fcd34d 50%, #fef08a 100%);
+}
+
+/* Toggle Switch */
+.eco-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 48px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+  transition: background-color 0.25s ease;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.eco-switch.checked {
+  background-color: #059669;
+}
+
+.eco-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.eco-switch-knob {
+  position: absolute;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease;
+}
+
+.eco-switch.checked .eco-switch-knob {
+  transform: translateX(22px);
+}
+
+/* Demo banner animation */
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slideDownFade 0.3s ease forwards;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  background: rgba(15, 41, 30, 0.55);
+  backdrop-filter: blur(4px);
+}
